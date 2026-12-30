@@ -2,6 +2,19 @@
 
 Lightweight CUDA graph decorators for PyTorch (`@cudagraphify` and `@parameterized_cudagraph`).
 
+## Why?
+
+Ever wanted `torch.compile()` speedups without the massive cold-start compile overhead? `cudagraph` gives you most of the performance with virtually zero warmup time.
+
+Single-token decode on `Qwen/Qwen3-8B` (`bf16`, `StaticCache`, NVIDIA GH200, PyTorch 2.10):
+
+| Mode | Time to first request | Steady-state latency |
+| --- | ---: | ---: |
+| Eager | 0.20 s | 46.70 ms |
+| **`@cudagraphify`** | **0.20 s** | **9.68 ms** |
+| `torch.compile()` | 63.0 s | 18.15 ms |
+| `torch.compile(mode="reduce-overhead")` | 46.5 s | 6.87 ms |
+
 ## Install
 
 ```sh
@@ -18,11 +31,9 @@ from cudagraph import cudagraphify, parameterized_cudagraph, set_thread_device_a
 
 set_thread_device_affinity(torch.device("cuda:0"))
 
-
 @cudagraphify
 def step(x: torch.Tensor) -> torch.Tensor:
     return x * 2 + 1
-
 
 @parameterized_cudagraph(params={"seq_len": 4096})
 def prefill(x: torch.Tensor, seq_len: int) -> torch.Tensor:
