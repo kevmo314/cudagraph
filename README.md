@@ -6,14 +6,11 @@ Lightweight CUDA graph decorators for PyTorch (`@cudagraphify` and `@parameteriz
 
 Ever wanted `torch.compile()` speedups without the massive cold-start compile overhead? `cudagraph` gives you most of the performance with virtually zero warmup time.
 
-Single-token decode on `Qwen/Qwen3-8B` (`bf16`, `StaticCache`, NVIDIA GH200, PyTorch 2.10):
-
-| Mode | Time to first request | Steady-state latency |
-| --- | ---: | ---: |
-| Eager | 0.20 s | 46.70 ms |
-| **`@cudagraphify`** | **0.20 s** | **9.68 ms** |
-| `torch.compile()` | 63.0 s | 18.15 ms |
-| `torch.compile(mode="reduce-overhead")` | 46.5 s | 6.87 ms |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/benchmark-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/benchmark-light.svg" />
+  <img alt="Qwen3-8B single-token decode benchmark" src="assets/benchmark-light.svg" />
+</picture>
 
 ## Install
 
